@@ -1,0 +1,34 @@
+class Solution 
+{
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) 
+    {
+        int n = nums1.length;
+        int m = nums2.length;
+        int c[] = new int[n+m];
+        double median;
+        int f, g;
+
+
+        for(int i=0;i<n;i++)
+        {
+            c[i] = nums1[i];
+        }
+        for(int j=0;j<m;j++)
+        {
+            c[n+j] = nums2[j];
+        }
+        Arrays.sort(c);
+        
+        if((n+m)%2 != 0)
+        {
+            median = c[(n+m)/2];
+        }
+        else
+        {
+            f = c[(n+m)/2];
+            g = c[(n+m)/2-1];
+            median = (f+g)/2.0;
+        }
+        return median;
+    }
+}
